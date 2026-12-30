@@ -96,7 +96,7 @@ input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--c
 .av.sm{width:36px;font-size:15px;margin:0;box-shadow:none;background:var(--c)}.av.sm::after{display:none}
 #who .status{color:#fff}#manage{background:#fff;color:#2447b0}
 </style>
-<section id="who" class="dots"><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg><h1>Kto dziś planuje?</h1><div id="tiles"></div><p class="status" role="status">Wczytuję profile…</p><div class="row" style="justify-content:center"><button id="manage" aria-pressed="false">Edytuj profile</button><button id="move" style="background:#fff;color:#2447b0"><svg class="i"><use href="#i-send"/></svg>Przenieś dane</button></div></section>
+<section id="who" class="dots"><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg><h1>Kto dziś planuje?</h1><div id="tiles"></div><p class="status" role="status">Wczytuję profile…</p><div class="row" style="justify-content:center"><button id="manage" aria-pressed="false">Edytuj profile</button><button id="move" style="background:#fff;color:#2447b0"><svg class="i"><use href="#i-send"/></svg>Przenieś dane</button><button id="syB" style="background:#fff;color:#2447b0"><svg class="i"><use href="#i-repeat"/></svg><span id="syL">Synchronizacja</span></button></div></section>
 <style>
 #hd{color:#fff;padding:10px max(14px,2.5vw);display:flex;gap:10px;align-items:center;justify-content:space-between}
 #hd h1{font-size:23px;display:flex;gap:9px;align-items:center;margin-right:auto}#hd h1 .i{width:30px;height:30px}
@@ -232,10 +232,14 @@ dialog{border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 24px))
 <p style="margin-top:14px">Kalorie i makro na osobę</p><p class="mute">Zostaw puste, a policzę je ze składników.</p><div class="row"><label for="nk" style="flex:1 1 90px">kcal<input id="nk" type="number" min="0" step="any"></label><label for="nb" style="flex:1 1 90px">Białko<input id="nb" type="number" min="0" step="any"></label><label for="nt" style="flex:1 1 90px">Tłuszcz<input id="nt" type="number" min="0" step="any"></label><label for="nw" style="flex:1 1 90px">Węglow.<input id="nw" type="number" min="0" step="any"></label></div>
 <label for="es">Przygotowanie, każdy krok w osobnej linii</label><textarea id="es" rows="5"></textarea>
 <p id="eerr" role="alert" style="color:var(--tom);margin-top:8px"></p><button class="main" style="margin-top:8px">Zapisz przepis</button></form></div></dialog>
+<dialog id="syD" aria-labelledby="syT"><div class="dh"><h2 id="syT">Synchronizacja</h2><button class="sq" data-x aria-label="Zamknij"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db">
+<div id="syOff"><p>Połącz komputer i telefony, żeby wszędzie były te same plany i listy zakupów. Na każdym urządzeniu wklejasz klucz tylko raz.</p>
+<form id="syF" autocomplete="off"><label for="syK">Klucz z GitHuba<input id="syK" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label><label for="syR">Prywatne repozytorium z danymi<input id="syR" autocomplete="off" spellcheck="false"></label><p id="syE" role="alert" style="margin-top:10px"></p><button class="main" style="margin-top:12px" id="syC">Połącz</button></form></div>
+<div id="syOn" hidden><p id="syS" role="status"></p><div class="row" style="margin-top:14px"><button class="main" id="syN">Synchronizuj teraz</button><button id="syP">Kopiuj klucz na inne urządzenie</button><button id="syX">Rozłącz</button></div><p class="mute" style="margin-top:14px">Kto ma klucz, może czytać i zmieniać Wasze dane w planerze. Przekazuj go tylko domownikom.</p></div></div></dialog>
 <dialog id="moveD" aria-labelledby="moveT"><div class="dh"><h2 id="moveT">Przenieś dane</h2><button class="sq" data-x aria-label="Zamknij"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db">
 <h3 style="margin-top:0">Wyślij na inny telefon</h3><p>Link zawiera Wasze profile, plany, cele, przepisy i listy zakupów. Wysyłaj go tylko zaufanym osobom.</p><div class="row" style="margin-top:12px"><button class="main" id="mvS"><svg class="i"><use href="#i-send"/></svg>Udostępnij link</button><button id="mvC"><svg class="i"><use href="#i-copy"/></svg>Kopiuj link</button></div>
 <h3>Wczytaj na tym telefonie</h3><label for="mvT">Wklej otrzymany link lub kod</label><textarea id="mvT" rows="4" autocomplete="off" spellcheck="false" style="margin-top:6px"></textarea><p id="mvI" role="alert" style="margin-block:8px"></p><button id="mvL">Sprawdź i wczytaj</button>
-<p class="mute" style="margin-top:18px">Dane są zapisane tylko w tej przeglądarce. Skopiuj link co jakiś czas i zachowaj go jako kopię zapasową.</p></div></dialog>
+<p class="mute" style="margin-top:18px">Ten link przydaje się też jako kopia zapasowa. Jeśli chcesz mieć stale to samo na kilku urządzeniach, użyj przycisku „Synchronizacja”.</p></div></dialog>
 <dialog id="sendD" aria-labelledby="sendT"><div class="dh"><h2 id="sendT">Wyślij listę zakupów</h2><button class="sq" data-x aria-label="Zamknij"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db"><p id="sendI"></p><div id="sendP" class="cards"></div></div></dialog>
 <dialog id="prof" aria-labelledby="profT"><div class="dh"><h2 id="profT">Nowy profil</h2><button class="sq" data-x aria-label="Zamknij"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db"><form id="pf"><label for="pn">Imię</label><input id="pn" required maxlength="24" autocomplete="off"><p style="margin-top:14px">Kolor talerza</p><div id="cols"></div>
 <div class="row" style="margin-top:20px"><button class="main">Zapisz profil</button><button type="button" id="pdel">Usuń profil</button></div><p id="pwarn" class="mute" role="alert" style="margin-top:10px"></p></form></div></dialog>
@@ -376,7 +380,7 @@ const people=n=>n+' '+(n===1?'osoba':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'osoby
 // Zapis: jeden zapis naraz na dokument
 const pend={},busy={};
 const mine=()=>{const{promos,...x}=D;return x};
-function local(){try{localStorage.setItem('planer',JSON.stringify(mine()))}catch{toast('Nie udało się zapisać danych w tej przeglądarce.')}}
+function local(){try{localStorage.setItem('planer',JSON.stringify(mine()));later()}catch{toast('Nie udało się zapisać danych w tej przeglądarce.')}}
 async function flush(p){if(busy[p])return;busy[p]=1;while(p in pend){const v=pend[p];try{const d=db.doc(p);v===null?await d.delete():await d.set(v)}catch(e){toast('Nie udało się zapisać zmiany. Spróbuj jeszcze raz.')}if(pend[p]===v)delete pend[p]}busy[p]=0}
 function save(c,id,v){if(!ready)return;v===null?delete D[c][id]:D[c][id]=cp(v);draw();if(db){pend[c+'/'+id]=v===null?null:cp(v);flush(c+'/'+id)}else local()}
 const setPlan=m=>save('plans',pk(),{m}),setConf=o=>save('settings',pid,{...conf(),...o});
@@ -587,6 +591,43 @@ $('mvS').onclick=async()=>{try{await navigator.share({title:'Planer posiłków',
 $('mvC').onclick=async()=>{try{await navigator.clipboard.writeText(ready1||await link());toast('Link skopiowany.');$('moveD').close()}catch{toast('Przeglądarka nie pozwoliła skopiować linku.')}};
 const listTxt=()=>{const l=shop().filter(i=>!i.ok);return groups().map(([c,n])=>{const x=l.filter(i=>i.c===c);return x.length?n+':\n'+x.map(i=>'- '+i.n+(i.q?' '+qty(i.q,i.u):'')).join('\n'):''}).filter(Boolean).join('\n\n')};
 $('shareL').hidden=!navigator.share;$('shareL').onclick=async()=>{try{await navigator.share({title:'Lista zakupów',text:listTxt()})}catch(e){if(e.name!=='AbortError')toast('Nie udało się udostępnić listy.')}};
+// Synchronizacja: jeden plik dane.json w prywatnym repozytorium. Łączenie trójstronne: baza, to urządzenie, chmura.
+let cfg=null,busySy=false,againSy=false,tmSy,syErr='',syAt=null;try{cfg=JSON.parse(localStorage.getItem('planer-sync')||'null')}catch{}
+function later(){if(!cfg)return;clearTimeout(tmSy);tmSy=setTimeout(sync,1500)}
+const canon=x=>Array.isArray(x)?x.map(canon):obj(x)?Object.fromEntries(Object.keys(x).sort().filter(k=>x[k]!==undefined).map(k=>[k,canon(x[k])])):x,same=(a,b)=>JSON.stringify(canon(a))===JSON.stringify(canon(b));
+const keyed=a=>Array.isArray(a)&&a.every(i=>obj(i)&&(i.id||i.k)),byKey=a=>Object.fromEntries((a||[]).map(i=>[i.id||i.k,i]));
+function merge(b,l,r){if(same(l,b))return r;if(same(r,b)||same(l,r))return l;
+ if(obj(l)&&obj(r)){const o={};for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const v=merge(obj(b)?b[k]:undefined,l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+ if(keyed(l)&&keyed(r))return Object.values(merge(keyed(b)?byKey(b):{},byKey(l),byKey(r)));return l}
+const norm5=x=>Object.fromEntries(KEYS.map(k=>[k,obj(x?.[k])?x[k]:{}]));
+class SyErr extends Error{}
+async function gh(path,o={}){let r;try{r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})}catch{throw new SyErr('Brak połączenia. Zmiany są zapisane na tym urządzeniu i wyślą się później.')}
+ if(r.status===401)throw new SyErr('GitHub nie przyjął klucza. Mógł wygasnąć albo jest niepełny.');if(r.status===403||r.status===429)throw new SyErr('Klucz nie ma dostępu do zapisu albo GitHub chwilowo ogranicza ruch.');return r}
+async function pull(){const r=await gh('/contents/dane.json');if(r.status===404)return{data:null};if(!r.ok)throw new SyErr('GitHub zwrócił błąd '+r.status+'.');const j=await r.json();
+ try{return{sha:j.sha,data:norm5(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g,'')),c=>c.charCodeAt(0)))))}}catch{throw new SyErr('Plik z danymi w chmurze jest uszkodzony.')}}
+async function push(data,sha){const u=new TextEncoder().encode(JSON.stringify(data));let s='';for(const c of u)s+=String.fromCharCode(c);const r=await gh('/contents/dane.json',{method:'PUT',body:JSON.stringify({message:'Planer: zapis',content:btoa(s),...(sha?{sha}:{})})});
+ if(r.status===409||r.status===422)return false;if(!r.ok)throw new SyErr('Nie udało się zapisać danych w chmurze (błąd '+r.status+').');return true}
+const setBase=x=>localStorage.setItem('planer-baza',JSON.stringify(x)),getBase=()=>{try{return JSON.parse(localStorage.getItem('planer-baza')||'null')}catch{return null}};
+function take(x){for(const k of KEYS)D[k]=cp(x[k]||{});localStorage.setItem('planer',JSON.stringify(mine()));draw()}
+async function sync(){if(!cfg||!ready)return;if(busySy){againSy=true;return}busySy=true;const c=cfg;
+ try{for(let i=0;i<4;i++){const{sha,data}=await pull();if(cfg!==c)return;const L=cp(mine()),r=data||norm5({}),m=norm5(data?merge(norm5(getBase()),L,r):L);setBase(r);if(!same(m,L))take(m);
+   if(data&&same(m,r))break;if(await push(m,sha)){if(cfg===c)setBase(m);break}if(i===3)throw new SyErr('Dane zmieniły się w tym samym czasie na innym urządzeniu. Spróbuję ponownie.')}
+  syErr='';syAt=new Date()}catch(e){syErr=e instanceof SyErr?e.message:'Synchronizacja się nie udała. Spróbuję ponownie.'}
+ finally{busySy=false;syUI();if(againSy){againSy=false;later()}}}
+function syUI(){$('syOff').hidden=!!cfg;$('syOn').hidden=!cfg;$('syL').textContent=!cfg?'Synchronizacja':syErr?'Brak synchronizacji':'Połączono';$('syS').textContent=syErr||(syAt?'Połączono. Ostatnia synchronizacja: '+syAt.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'.':'Łączę…');
+ document.querySelectorAll('.status').forEach(e=>{e.textContent=cfg&&syErr?syErr:'';e.hidden=!(cfg&&syErr)})}
+let okRep='';$('syB').onclick=()=>{$('syK').value='';$('syE').textContent='';okRep='';$('syC').textContent='Połącz';$('syR').value||=(/\.github\.io$/.test(location.hostname)?location.hostname.split('.')[0]+'/':'')+'planer-dane';syUI();$('syD').showModal()};
+$('syF').oninput=()=>{okRep='';$('syC').textContent='Połącz'};
+$('syF').onsubmit=async e=>{e.preventDefault();const E=t=>{$('syE').textContent=t},token=$('syK').value.trim(),repo=$('syR').value.trim();if(!token)return E('Wklej klucz.');if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return E('Wpisz repozytorium w formie login/nazwa.');
+ $('syC').disabled=true;E('Sprawdzam…');cfg={token,repo};busySy=true;let ok=false;
+ try{const r=await gh('');if(r.status===404)throw new SyErr('Klucz nie widzi tego repozytorium. Sprawdź nazwę i czy klucz ma do niego dostęp.');const j=await r.json();if(!j.private)throw new SyErr('To repozytorium jest publiczne. Wybierz prywatne, bo znajdą się w nim Wasze dane.');
+  const{data}=await pull(),has=KEYS.some(k=>Object.keys(D[k]).length);
+  if(data&&has&&okRep!==token+repo){okRep=token+repo;$('syC').textContent='Zastąp i połącz';throw new SyErr('W chmurze są już dane. Zastąpią te, które masz teraz na tym urządzeniu.')}
+  if(data){setBase(data);take(data);enter(null)}else{if(!await push(mine()))throw new SyErr('Nie udało się zapisać danych. Spróbuj ponownie.');setBase(mine())}
+  localStorage.setItem('planer-sync',JSON.stringify(cfg));ok=true;syErr='';syAt=new Date()}catch(x){E(x instanceof SyErr?x.message:'Nie udało się połączyć. Spróbuj ponownie.')}
+ busySy=false;if(!ok)cfg=null;else{$('syK').value='';toast('Połączono. Dane będą się synchronizować same.');later()}$('syC').disabled=false;syUI()};
+$('syN').onclick=()=>sync();$('syP').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.token);toast('Klucz skopiowany.')}catch{toast('Przeglądarka nie pozwoliła skopiować klucza.')}};
+$('syX').onclick=()=>{cfg=null;localStorage.removeItem('planer-sync');localStorage.removeItem('planer-baza');syErr='';syAt=null;syUI();toast('Rozłączono. Dane zostają na tym urządzeniu.')};
 // Odtworzenie po aktualizacji strony
 const F=['extraT','q','qm','pq','own','en','ms','mo','mk','mp','ev','et','ep','ei','es','gk','gb','gt','nk','nb','nt','nw','ownk','pn','gw','dq','qs','gn'];
 const hot=null;hot?.snapshot?.(()=>({pid,pe,pc,manage,tab,week:wk(),slot,editId,gd,gp,ge,vd,dlg:['pick','edit'].find(i=>$(i).open)||($('prof').open?'prof':''),f:F.map(i=>$(i).type==='checkbox'?$(i).checked:$(i).value)}));
@@ -598,7 +639,7 @@ hot?.ready?hot.ready(start):start(hot?.data);draw();
  clearTimeout(slow);const read=()=>{try{const x=JSON.parse(localStorage.getItem('planer')||'{}');for(const k of KEYS)D[k]=obj(x[k])?x[k]:{}}catch{}};read();ready=true;st('');draw();
  addEventListener('storage',e=>{if(e.key==='planer'){read();draw()}});navigator.storage?.persist?.().catch(()=>{});
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
- fromLink();addEventListener('hashchange',fromLink);
+ fromLink();addEventListener('hashchange',fromLink);syUI();sync();setInterval(()=>{if(!document.hidden)sync()},15000);for(const e of['visibilitychange','focus','online'])addEventListener(e,()=>{if(!document.hidden)sync()},true);
  try{const r=await fetch('promocje.json',{cache:'no-cache'});if(r.ok){D.promos=await r.json();draw()}}catch{}
 })();
 }
