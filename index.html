@@ -621,9 +621,9 @@ $('syF').oninput=()=>{okRep='';$('syC').textContent='Połącz'};
 $('syF').onsubmit=async e=>{e.preventDefault();const E=t=>{$('syE').textContent=t},token=$('syK').value.trim(),repo=$('syR').value.trim();if(!token)return E('Wklej klucz.');if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return E('Wpisz repozytorium w formie login/nazwa.');
  $('syC').disabled=true;E('Sprawdzam…');cfg={token,repo};busySy=true;let ok=false;
  try{const r=await gh('');if(r.status===404)throw new SyErr('Klucz nie widzi tego repozytorium. Sprawdź nazwę i czy klucz ma do niego dostęp.');const j=await r.json();if(!j.private)throw new SyErr('To repozytorium jest publiczne. Wybierz prywatne, bo znajdą się w nim Wasze dane.');
-  const{data}=await pull(),has=KEYS.some(k=>Object.keys(D[k]).length);
+  const got=await pull(),any=x=>!!x&&KEYS.some(k=>Object.keys(x[k]||{}).length),data=any(got.data)?got.data:null,has=any(D);
   if(data&&has&&okRep!==token+repo){okRep=token+repo;$('syC').textContent='Zastąp i połącz';throw new SyErr('W chmurze są już dane. Zastąpią te, które masz teraz na tym urządzeniu.')}
-  if(data){setBase(data);take(data);enter(null)}else{if(!await push(mine()))throw new SyErr('Nie udało się zapisać danych. Spróbuj ponownie.');setBase(mine())}
+  if(data){setBase(data);take(data);enter(null)}else{if(!await push(mine(),got.sha))throw new SyErr('Nie udało się zapisać danych. Spróbuj ponownie.');setBase(mine())}
   localStorage.setItem('planer-sync',JSON.stringify(cfg));ok=true;syErr='';syAt=new Date()}catch(x){E(x instanceof SyErr?x.message:'Nie udało się połączyć. Spróbuj ponownie.')}
  busySy=false;if(!ok)cfg=null;else{$('syK').value='';toast('Połączono. Dane będą się synchronizować same.');later()}$('syC').disabled=false;syUI()};
 $('syN').onclick=()=>sync();$('syP').onclick=async()=>{try{await navigator.clipboard.writeText(cfg.token);toast('Klucz skopiowany.')}catch{toast('Przeglądarka nie pozwoliła skopiować klucza.')}};
